@@ -1,0 +1,60 @@
+EARN4GNMS - LIVE-KU ENNA PANNANUM (short notepad)
+=================================================
+
+0. LIVE-KU MUNNADI (5 nimisham)
+   [ ] Ella stock-kum Sector irukku (Overview-la "Sector needed" banner varakoodathu)
+   [ ] Ella stock-kum latest price irukku (CMP banner illa)
+   [ ] Data Centre -> Backup JSON download pannitten
+   [ ] Delete / Restore test pannitten
+   [ ] Phone-la open pannitu paartheen
+
+1. FILES
+   index.html + sw.js - rendum onna, ore folder-la irukkanum.
+   Ovvoru update-kum sw.js-la CACHE_VERSION number-a ethunaalum maathunga
+   (earn4gnms-v7 -> v8). Rendu file-um serthu deploy pannunga.
+
+2. HOSTING (HTTPS venum - sw.js, offline, phone-ku)
+   Option A - Firebase Hosting (Swing AI-ku use pannura same account):
+     a) Node.js install pannunga (illana already irukku)
+     b) Command prompt:  npm install -g firebase-tools
+     c) firebase login
+     d) Folder-ku po (earn4gnms irukkura idam):  firebase init hosting
+          - project select pannunga / pudhusa create pannunga
+          - public directory: .   (dot)  illa earn4gnms folder name
+          - single-page app?  N
+          - GitHub auto build?  N
+          - index.html overwrite?  N   (IMPORTANT)
+     e) firebase deploy --only hosting
+     f) URL kidaikkum:  https://<project>.web.app
+   Option B - Netlify Drop: netlify.com/drop-la folder-a drag & drop pannunga.
+   Option C - GitHub Pages: repo-la 2 files upload -> Settings -> Pages.
+
+3. DATA MOVE (MUKKIYAM)
+   Data browser-la, website address-ku thaniya save aagum.
+   Pudhu live URL-la first open pannaa empty-a irukkum - bayappadaadhinga.
+     Pazhaya app-la:  Data Centre -> Backup JSON
+     Live URL-la:     Data Centre -> Backup-kku keezha file select pannunga (restore)
+   Phone-um laptop-um thaniya thaniya data. Sync illa.
+   Oru main device vachukkunga, illana Backup/Restore panni maathunga.
+
+4. PHONE
+   Chrome-la live URL open -> menu -> "Add to Home screen".
+
+5. AUTO CMP (Google Sheet, free)
+   Data Centre -> "Copy rows for my holdings" -> Google Sheet A1-la paste
+   -> File > Share > Publish to web > CSV -> link-a app-la paste -> Save & refresh.
+   Transactions sheet-a publish PANNAADHINGA (link theriyavanga paarkalaam).
+
+6. UPDATE PANNUM POTHU
+   Rendu file-um deploy -> phone-la app-a close panni thirumba open
+   (illana 2 thadava refresh).
+
+7. SECURITY
+   - App-ku login illa. URL theriyavanga app-a open pannalaam,
+     aana un data un browser-la mattum, server-la illa.
+   - API key / password index.html-la ezhudhaadhinga.
+   - Vaaram oru thadava Backup JSON edunga.
+   - Broker password app-la podaadhinga (venaam).
+
+8. ADVISORY ONLY
+   App order podaadhu. Ella decision-um neenga dhaan.
