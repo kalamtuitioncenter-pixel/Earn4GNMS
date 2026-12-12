@@ -45,7 +45,7 @@ tr:has(.fl-dn){background:rgba(239,68,68,.10)}tr:has(.fl-wn){background:rgba(245
 <script>
 const K='vpi.v1',$=id=>document.getElementById(id);
 let S=JSON.parse(localStorage.getItem(K)||'null')||{tx:[],px:{},th:[],jr:[],ev:[],rs:[],sn:{},bm:{},au:[],st:{hol:'',cash:0}},REAL=S,demo=false;
-function ensure(){S.tg=S.tg||[];S.hp=S.hp||{};S.st=S.st||{hol:'',cash:0};S.st.rules=Object.assign({on:true,vh:2,vl:.4,nl:5,sw:12,sd:90},S.st.rules||{});S.al=S.al||{};S.thOld=S.thOld||[];S.st.api=S.st.api||{};S.th=S.th||[];migrateTh()}ensure();
+function ensure(){['tx','jr','ev','rs','au','th','tg'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['px','sn','bm','hp','al'].forEach(k=>{if(!S[k]||typeof S[k]!='object')S[k]={}});S.hp=S.hp||{};S.st=S.st||{hol:'',cash:0};S.st.rules=Object.assign({on:true,vh:2,vl:.4,nl:5,sw:12,sd:90},S.st.rules||{});S.al=S.al||{};S.thOld=S.thOld||[];S.st.api=S.st.api||{};S.th=S.th||[];migrateTh()}ensure();
 const save=()=>{if(!demo)localStorage.setItem(K,JSON.stringify(S))};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inr=n=>n==null?'—':'₹'+Math.round(n).toLocaleString('en-IN'),kc=n=>n==null?'—':Math.abs(n)>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':Math.abs(n)>=1e5?'₹'+(n/1e5).toFixed(2)+' L':inr(n),pc=n=>n==null?'—':(n*100).toFixed(1)+'%',cl=n=>n>0?'up':n<0?'dn':'';
@@ -356,8 +356,8 @@ function addTg(){if(demo)return alert('Exit demo first');const sy=gv('tgs'),lab=
 const CONFIG={APPS_SCRIPT_URL:'',APP_TOKEN:''}; // optional defaults; the "Google Sheet & AI backend" card overrides them (stored on this device)
 const STATUSES=['Intact','Watch / Review','Invalidated','Exited'],CATS=['Core Compounder','Turnaround','Tactical Value','Hedge','Other'],SORD={'Invalidated':0,'Watch / Review':1,'Intact':2,'Exited':3};
 function canonSym(sym){const D={PGINVT:'PGINVIT-IV',GOLDCASE:'GOLDCASEE'};let s=String(sym||'').toUpperCase().replace(/\s+/g,'');for(let i=0;i<5;i++){const n=(S.al&&S.al[s])||D[s];if(!n||String(n).toUpperCase().replace(/\s+/g,'')===s)break;s=String(n).toUpperCase().replace(/\s+/g,'')}return s}
-function migrateTh(){const M={intact:'Intact',improving:'Intact','needs review':'Watch / Review',weakening:'Watch / Review',broken:'Invalidated'};
- S.th.forEach(t=>{if(!STATUSES.includes(t.st))t.st=M[String(t.st||'').toLowerCase()]||'Watch / Review';t.sy=canonSym(t.sy);if(t.id==null)t.id=Date.now()+Math.floor(Math.random()*1e6);t.ts=+t.ts||+t.id||Date.now();t.del=!!t.del});
+function migrateTh(){const OKS=['Intact','Watch / Review','Invalidated','Exited'],M={intact:'Intact',improving:'Intact','needs review':'Watch / Review',weakening:'Watch / Review',broken:'Invalidated'};
+ S.th.forEach(t=>{if(!OKS.includes(t.st))t.st=M[String(t.st||'').toLowerCase()]||'Watch / Review';t.sy=canonSym(t.sy);if(t.id==null)t.id=Date.now()+Math.floor(Math.random()*1e6);t.ts=+t.ts||+t.id||Date.now();t.del=!!t.del});
  const seen={};S.th.slice().sort((a,b)=>b.ts-a.ts).forEach(t=>{if(t.del)return;if(seen[t.sy]){S.thOld.push({...t});t.del=true;t.ts=Date.now()}else seen[t.sy]=1})}
 const SEEDS=[
  {sy:'AHCL',st:'Watch / Review',cat:'Other',why:'Small-cap equity bought in many small lots during 2026 (including a bonus allotment). Write the business reason in your own words: what the company sells, who pays, why earnings can grow.',val:'Decide the P/E or EV/EBITDA you consider fair and the earnings growth it needs. Not filled yet.',rk:'Small-cap liquidity and thin volumes, earnings volatility, dilution or promoter risk.',hp:'Review every quarter; write your intended horizon (e.g. 2-3 years).',inv:'Two quarters of falling revenue and margin, a rise in promoter pledge, or price below your invalidation level.'},
